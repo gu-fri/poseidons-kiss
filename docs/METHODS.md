@@ -12,16 +12,16 @@ No viscosity term is solved. The scheme still dissipates energy numerically.
 
 ## 2. One time step
 
-1. **Gravity.** Each marker gains $\mathbf{g}\,\Delta t$.
+1. **Gravity.** Each marker gains $\mathbf{g}\Delta t$.
 2. **Markers to grid.** Velocities are spread to the faces of a staggered grid with bilinear weights $w$:
 
-$$u_f = \frac{\sum_p w_{fp}\,u_p}{\sum_p w_{fp}}$$
+$$u_f = \frac{\sum_p w_{fp}u_p}{\sum_p w_{fp}}$$
 
 3. **Boundaries.** Faces that touch a wall carry zero normal velocity. Faces above and below the projectile carry its vertical speed.
 4. **Projection.** 19 Gauss–Seidel sweeps with over-relaxation 1.55 remove most of the divergence. Cells holding more than five markers push outward slightly, which counters clumping.
 5. **Grid to markers.** The update blends FLIP, which keeps detail, with PIC, which keeps calm:
 
-$$u_p \leftarrow \bar{u}^{\,\mathrm{new}} + \alpha\,(u_p - \bar{u}^{\,\mathrm{old}}), \qquad \alpha = 0.91$$
+$$u_p \leftarrow \bar{u}^{\mathrm{new}} + \alpha(u_p - \bar{u}^{\mathrm{old}}), \qquad \alpha = 0.91$$
 
 6. **Advection and contact.** Markers move, then are pushed out of the projectile and the walls.
 
@@ -54,9 +54,9 @@ A bowl is fourteen numbers: the distance from the center to the left and right w
 
 ## 5. Paper
 
-Paper is the top layer of markers within a given width, linked in a chain. A link longer than its rest length of 3 mm is pulled back, and neighbors share part of their velocity:
+Paper is the top layer of markers within a given width, linked in a chain. A link of length $\ell$ longer than its rest length of 3 mm is pulled back, and neighbors share part of their velocity:
 
-$$s = \max(0,\; \ell - 3\ \mathrm{mm}), \qquad \Delta\mathbf{x} = 0.36\, s\, \hat{\mathbf{n}}$$
+$$s = \max(0, \ell - 3), \qquad \Delta\mathbf{x} = 0.36 s \hat{\mathbf{n}}$$
 
 Six passes run per step in alternating directions. The chain resists stretching and folds freely. One sheet spans 102 mm and two connected sheets span 204 mm. The coefficients were chosen for plausible behavior and are not calibrated against real paper.
 

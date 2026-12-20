@@ -44,11 +44,11 @@ A drop released 230 mm above the water lands at about 2.1 m/s. For projectiles 3
 
 | Quantity | Symbol | Value | What it means |
 | --- | :---: | ---: | --- |
-| Entry speed | $v=\sqrt{2gh}$ | 2.12 m/s | a slow jog, straight down |
-| Froude number | $v/\sqrt{gd}$ | 2.7 to 3.8 | gravity shapes the cavity |
-| Weber number | $\rho v^2 d/\sigma$ | 2,000 to 4,000 | surface tension loses to inertia |
-| Reynolds number | $vd/\nu$ | 68,000 to 136,000 | viscosity loses as well |
-| Water depth | $H/d$ | 1.6 to 3.1 | the floor is close enough to matter |
+| Entry speed | *v* = √(2*gh*) | 2.12 m/s | a slow jog, straight down |
+| Froude number | *v* / √(*gd*) | 2.7 to 3.8 | gravity shapes the cavity |
+| Weber number | *ρv*²*d* / *σ* | 2,000 to 4,000 | surface tension loses to inertia |
+| Reynolds number | *vd* / *ν* | 68,000 to 136,000 | viscosity loses as well |
+| Water depth | *H* / *d* | 1.6 to 3.1 | the floor is close enough to matter |
 
 *Table 1. The regime, with water at room temperature.*
 
