@@ -9,7 +9,7 @@
 | [![Six bowls, the same drop, six different splashes](media/part-1.webp)](https://raw.githubusercontent.com/noclipepe/poseidons-kiss/main/media/poseidons-kiss.mp4) | [![The same drop with and without one sheet of toilet paper](media/part-2.webp)](https://raw.githubusercontent.com/noclipepe/poseidons-kiss/main/media/poseidons-kiss-2.mp4) |
 | [Watch the film](https://raw.githubusercontent.com/noclipepe/poseidons-kiss/main/media/poseidons-kiss.mp4) · [Code and data](part-1-bowls) | [Watch the film](https://raw.githubusercontent.com/noclipepe/poseidons-kiss/main/media/poseidons-kiss-2.mp4) · [Code and data](part-2-paper) |
 
-**Contents:** [Abstract](#abstract) · [Findings](#findings) · [Background](#1-background) · [Methods](#2-methods) · [Part I](#3-part-i-can-a-bowl-prevent-it) · [Part II](#4-part-ii-can-toilet-paper-prevent-it) · [Robustness](#5-does-it-survive-a-different-compiler) · [Limitations](#6-limitations) · [Reproduce it](#7-reproduce-it) · [FAQ](#8-frequently-asked-questions)
+**Contents:** [Abstract](#abstract) · [Findings](#findings) · [Background](#1-background) · [Methods](#2-methods) · [Part I](#3-part-i-can-a-bowl-prevent-it) · [Part II](#4-part-ii-can-toilet-paper-prevent-it) · [Robustness](#5-does-it-survive-a-different-compiler) · [Review](#6-community-review) · [Limitations](#7-limitations) · [Reproduce it](#8-reproduce-it) · [FAQ](#9-frequently-asked-questions)
 
 ## Abstract
 
@@ -17,7 +17,7 @@
 
 In **Part I**, an automated search designs 48 new bowls and tests them against six familiar shapes. The winner has a narrow floor and walls that flare outward just above it. Over 120 unseen drops it cuts high splashes from 17 to 8, a 53% reduction, while the typical splash barely changes.
 
-In **Part II**, we test the folk remedy of laying toilet paper on the water. One sheet lowers the splash in 76 of 150 drops, which is a coin flip. Two connected sheets lower it in 115 of 150 (*p* < 10⁻¹⁰). We then rebuild both solvers with four sets of compiler flags. The bowl result and the two-sheet result survive every build. The verdict on one sheet does not.
+In **Part II**, we test the folk remedy of laying toilet paper on the water. One sheet lowers the splash in 76 of 150 drops, which is a coin flip. Two connected sheets lower it in 115 of 150 (*p* < 10⁻¹⁰). We then rebuild both solvers with four sets of compiler flags. The bowl result and the two-sheet result survive every build. The verdict on one sheet does not. An independent review finds that the bowl's advantage also depends on how the projectile moves.
 
 No physical toilets were involved.
 
@@ -26,7 +26,7 @@ No physical toilets were involved.
 | | Question | Answer | Evidence | Survives every build? |
 | :---: | --- | --- | --- | :---: |
 | **1** | Does bowl shape matter? | Yes. Median peaks range from 64 to 120 mm for the same 12 drops. | [Fig. 2](#31-screening) | not retested |
-| **2** | Can a search find a better bowl? | It halves the high splashes. It leaves the typical one alone. | 17 → 8 of 120, *p* = 0.09 | yes |
+| **2** | Can a search find a better bowl? | It halves the high splashes. It leaves the typical one alone. | 17 → 8 of 120, *p* = 0.09 | yes, but [see review](#6-community-review) |
 | **3** | Does one sheet of paper help? | Don't rely on it. | 76 of 150, *p* = 0.93 | **no** |
 | **4** | Do two sheets help? | Yes. | 115 of 150, *p* = 4 × 10⁻¹¹ | yes |
 | **5** | Where do they go? | Near the center, as one strip. | [Fig. 6](#41-where-should-the-paper-go) | not retested |
@@ -211,20 +211,33 @@ Splashes are chaotic. Change how the last decimal is rounded and an individual d
 - **Two sheets hold.** They win 77% to 83% of the time.
 - **One sheet does not.** It is a coin flip in three rows and wins about two drops in three in the others. Its surplus of high splashes also disappears. Whether one sheet works depends on your compiler, which is not a property you want in a bathroom.
 
-## 6. Limitations
+## 6. Community review
+
+Strangers on GitHub reviewed Part I within a day of release. Their findings belong here more than our jokes do.
+
+| Reviewer | What they found | Our response |
+| --- | --- | --- |
+| [hobby-programmer-5000, #2](https://github.com/noclipepe/poseidons-kiss/issues/2) | The same paired statistics, computed independently, and the same counts on GCC 13.3 | Agreed. See Tables 2 and 5 |
+| [hobby-programmer-5000, #2](https://github.com/noclipepe/poseidons-kiss/issues/2) | With a projectile that has mass and drag, and a longer clock, Custom #18 **loses its advantage**. At a relative density of 1.05 it does worse, 38 high splashes against 23 | The most serious objection so far. The bowl result holds for our prescribed drop and should not be stretched further |
+| [hsrxr, #4](https://github.com/noclipepe/poseidons-kiss/issues/4) | Mirrored drops in symmetric bowls should match. They differ by a median of 13.8 mm, and 8 of 64 pairs disagree on a high splash | Confirmed on the archive. Single drops are noisy, so read the totals |
+| [johschmitz, #1](https://github.com/noclipepe/poseidons-kiss/issues/1) | "Important work for mankind." Requests 3D and a catalog of scanned toilets | Seeking volunteers with a phone and no shame |
+
+Part II uses the same prescribed drop and the same 0.51 s clock, so the second objection applies to it until someone checks.
+
+## 7. Limitations
 
 1. **The world is three-dimensional.** This model isn't. Real jets are round and real water can escape sideways.
 2. **No air, no surface tension.** Fine droplets and trapped bubbles are missing.
 3. **The projectile is rigid, circular and indifferent.** Real ones vary.
 4. **The paper never gets soggy.** It doesn't absorb, tear or sink, and its stiffness was chosen by hand.
-5. **One grid, one time step.** There is no convergence study.
+5. **One grid, one time step, half a second.** There is no convergence study, and late jets are cut off.
 6. **No physical validation.** Nobody has built the bowl.
 7. **97 mm is a convention.** It represents one seated geometry, and bodies differ.
 8. **The statistics came later.** The tests and intervals were added after the experiments and are not corrected for multiple comparisons.
 
 Please don't remodel a bathroom on the strength of this repository.
 
-## 7. Reproduce it
+## 8. Reproduce it
 
 Check the archived data and recompute the statistics. Nothing is simulated.
 
@@ -256,13 +269,13 @@ On Ubuntu 24.04 with GCC 13.3, all 450 validation runs of Part II match the arch
 | [`docs/METHODS.md`](docs/METHODS.md) | Equations, constants, data dictionary |
 | [`media/`](media) | Both films |
 
-## 8. Frequently asked questions
+## 9. Frequently asked questions
 
 **Is this real?**
 The simulations are real. The toilet is not.
 
 **Is it peer reviewed?**
-No. It has been quote-posted.
+Not by a journal. It has been reviewed by [strangers on GitHub](#6-community-review), who were thorough.
 
 **So what should I do?**
 Two connected sheets, middle of the bowl. This is not medical, plumbing or legal advice.
